@@ -3,43 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissor Game</title>
+    <title>Rock Paper Scissors</title>
+
     <link rel="stylesheet" href="index.css">
+
 </head>
 <body>
-    <div class="container">
-        <div class="titleparagraph">
-            <h1 >Rock Paper Scissors</h1>
-        </div>
+<div class="container">
 
-        <div class="choose-option">
-            <button class="emoji-btn">
-                    <img src="images/Rock-emoji.png" alt="rock-emoji" class="emoji">
-            </button>
-    
-            <button class="emoji-btn">
-                    <img src="images/Paper-emoji.png" alt="paper-emoji" class="emoji">
-            </button>
-    
-            <button class="emoji-btn">
-                    <img src="images/Scissors-emoji.png" alt="scissors-emoji" class="emoji">
-            </button>
-        </div>
-
-        <div class="result">
-            <p class="showResult result">Play to Win</p>
-        </div>
-
-        <div class="score">
-            <button class="resetbtn"
-                >Reset Scores
-            </button>
-
-            <button 
-                class="resetbtn play"
-            >Auto Play
-            </button>
-        </div>
+    <div class="titleparagraph">
+        <h1 >Rock Paper Scissors</h1>
     </div>
+
+    <div class="choose-option">
+        <button onclick="playGame('Rock')" 
+                class="emoji-btn">
+                <img src="images/Rock-emoji.png" alt="rock-emoji" class="emoji">
+        </button>
+
+        <button onclick="playGame('Paper')" 
+                class="emoji-btn">
+                <img src="images/Paper-emoji.png" alt="paper-emoji" class="emoji">
+        </button>
+
+        <button onclick="playGame('Scissors')" 
+                class="emoji-btn">
+                <img src="images/Scissors-emoji.png" alt="scissors-emoji" class="emoji">
+        </button>
+    </div>
+
+    <div class="result">
+        <p class="showResult result">Play to Win</p>
+        <p class="showMoves"></p>    
+        <p class="showDetails score"></p>
+    </div>
+
+    <div class="score">
+        <button class="resetbtn"
+                onclick="
+                scores.wins = 0;
+                scores.losses = 0;
+                scores.ties = 0;
+                localStorage.removeItem('score');
+                updateScoreElement();
+                document.querySelector('.showResult').innerHTML = 'Play to Win';
+                document.querySelector('.showMoves').innerHTML = '';"
+            >Reset Scores
+        </button>
+    
+
+        <button 
+                class="resetbtn play"
+                onclick="autoPlay();"
+            >Auto Play
+        </button>
+    </div>
+</div>
+
+    <script src="index.js"></script>
 </body>
 </html>

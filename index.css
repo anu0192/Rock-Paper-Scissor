@@ -1,3 +1,4 @@
+
 body{
     background-color: rgb(25, 25, 25);
     color: rgb(0, 0, 0);
@@ -54,7 +55,19 @@ body{
   .emoji-btn {
     transition: all 0.3s ease-in-out;
   }
-  .resetbtn{
+  
+.result{
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 50px;
+
+}
+
+.score{
+    margin-top: 50px;
+    gap: 30px;
+}
+.resetbtn{
     border: solid rgb(93, 177, 219);
     border-radius: 5px;
     background-color: rgb(93, 177, 219);
@@ -78,4 +91,26 @@ body{
 } 
 .resetbtn {
     transition: all 0.3s ease-in-out;
+}
+
+
+@media (max-width: 768px) {
+    .titleparagraph h1 {
+        font-size: 35px;
+        padding: 8px 25px;
+    }
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .titleparagraph h1 {
+        font-size: 30px;
+        padding: 6px 20px;
+    }
+    .container {
+        padding: 15px;
+    }
 }
